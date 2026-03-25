@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Testimonials – Zulfaan Haircare</title>
+    <meta name="description"
+        content="Read real customer reviews and success stories from Zulfaan's community of happy hair-growth enthusiasts." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+    <style>
+        /* Featured review */
+        .featured-review {
+            background: linear-gradient(135deg, var(--clr-accent) 0%, #2e1f18 100%);
+            color: #fff;
+            border-radius: var(--radius-lg);
+            padding: 3rem 3.5rem;
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 3rem;
+            align-items: center;
+            margin-bottom: 4rem;
+        }
+
+        .featured-review blockquote {
+            font-family: var(--font-serif);
+            font-size: clamp(1.25rem, 2.5vw, 1.8rem);
+            font-style: italic;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .featured-review .review-meta {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .featured-review .review-meta img {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, .4);
+        }
+
+        .featured-review .review-meta h4 {
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .featured-review .review-meta span {
+            font-size: .82rem;
+            opacity: .7;
+        }
+
+        .featured-badge {
+            background: var(--clr-primary);
+            color: #fff;
+            border-radius: var(--radius-md);
+            padding: 1.5rem 2rem;
+            text-align: center;
+            min-width: 120px;
+            flex-shrink: 0;
+        }
+
+        .featured-badge strong {
+            display: block;
+            font-family: var(--font-serif);
+            font-size: 2.5rem;
+            line-height: 1;
+        }
+
+        .featured-badge span {
+            font-size: .75rem;
+            text-transform: uppercase;
+            letter-spacing: .1em;
+            opacity: .85;
+        }
+
+        @media(max-width:768px) {
+            .featured-review {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .featured-review blockquote {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Before/After strip */
+        .ba-section {
+            background: var(--clr-soft-rose);
+        }
+
+        .ba-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .ba-card {
+            background: var(--clr-surface);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--clr-border);
+        }
+
+        .ba-card-imgs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .ba-card-imgs img {
+            height: 180px;
+            width: 100%;
+            object-fit: cover;
+        }
+
+        .ba-card-imgs span {
+            display: block;
+            text-align: center;
+            font-size: .72rem;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            padding: .35rem;
+            background: rgba(0, 0, 0, .35);
+            color: #fff;
+            margin-top: -1.5rem;
+            position: relative;
+        }
+
+        .ba-info {
+            padding: 1.1rem 1.3rem;
+        }
+
+        .ba-info h4 {
+            font-family: var(--font-serif);
+            font-size: 1rem;
+            color: var(--clr-text);
+            margin-bottom: .25rem;
+        }
+
+        .ba-info p {
+            font-size: .82rem;
+            color: var(--clr-muted);
+        }
+
+        /* CTA section */
+        .review-cta {
+            background: linear-gradient(150deg, var(--clr-soft-rose), var(--clr-lavender));
+            padding: 5rem 5%;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="page-transition" style="transform:translateY(0)"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Zulf<span>aan</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="testimonials.html">Testimonials</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="hamburger" aria-label="Open Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+    <div class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- Page Hero -->
+    <header class="page-hero">
+        <span class="section-label fade-up">Customer Love</span>
+        <h1 class="fade-up delay-1">Real Results, Real People</h1>
+        <p class="fade-up delay-2">Join thousands of happy customers who have transformed their hair with Zulfaan.</p>
+    </header>
+
+    <!-- ══════════════════════════════════
+       FEATURED REVIEW
+  ══════════════════════════════════ -->
+    <section class="section">
+        <div class="featured-review fade-up">
+            <div>
+                <div class="testimonial-stars" style="font-size:1.4rem; margin-bottom:1.2rem;">★★★★★</div>
+                <blockquote>
+                    "I had been dealing with postpartum hair loss for almost a year. Within 8 weeks of the Zulfaan Root
+                    Revival Serum, I can genuinely say my hair has completely transformed. My hairline is filling in,
+                    the texture is incredible, and for the first time in years I feel like myself again."
+                </blockquote>
+                <div class="review-meta">
+                    <img src="images/avatar-nadia.jpg" alt="Nadia S." />
+                    <div>
+                        <h4>Nadia S.</h4>
+                        <span>Verified Customer · Karachi, Pakistan</span>
+                    </div>
+                </div>
+            </div>
+            <div class="featured-badge">
+                <strong>8</strong>
+                <span>Weeks to<br />Visible Growth</span>
+            </div>
+        </div>
+
+        <!-- ── Main Testimonials Grid ──────── -->
+        <div class="section-header text-center fade-up">
+            <span class="section-label">Reviews</span>
+            <h2 class="section-title">What Our Community Says</h2>
+        </div>
+
+        <div class="testimonials-grid">
+
+            <div class="testimonial-card fade-up delay-1">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"After just 6 weeks of using the Root Revival Serum, I can see visible baby
+                    hairs along my hairline. Absolutely magical — and I've tried everything before this!"</p>
+                <div class="testimonial-author">
+                    <img class="author-avatar" src="images/avatar-aisha.jpg" alt="Aisha M." />
+                    <div class="author-info">
+                        <h4>Aisha M.</h4><span>Karachi, Pakistan</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-up delay-2">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"The Luxe Nourishing Oil smells heavenly and my hair has never felt softer.
+                    I literally get compliments every single day. My family has all ordered their own bottles now!"</p>
+                <div class="testimonial-author">
+                    <img class="author-avatar" src="images/avatar-sara.jpg" alt="Sara K." />
+                    <div class="author-info">
+                        <h4>Sara K.</h4><span>Lahore, Pakistan</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-up delay-3">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"I was skeptical at first, but Zulfaan changed everything. My scalp issues
+                    are gone and my hair is growing at twice the rate it was before. Truly life-changing."</p>
+                <div class="testimonial-author">
+                    <img class="author-avatar" src="images/avatar-fatima.jpg" alt="Fatima R." />
+                    <div class="author-info">
+                        <h4>Fatima R.</h4><span>Islamabad, Pakistan</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-up delay-1">
+                <div class="testimonial-stars">★★★★☆</div>
+                <p class="testimonial-text">"The Botanical Shampoo is incredibly gentle yet effective. No more dry scalp
+                    flare-ups since I switched. Took about 3 weeks to see a noticeable difference but well worth the
+                    wait."</p>
+                <div class="testimonial-author">
+                    <img class="author-avatar" src="images/avatar-hina.jpg" alt="Hina B." />
+                    <div class="author-info">
+                        <h4>Hina B.</h4><span>Multan, Pakistan</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-up delay-2">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"My daughter introduced me to Zulfaan and I haven't looked back. At 42, I
+                    was worried about thinning — but the serum + oil combination has genuinely given me my confidence
+                    back."</p>
+                <div class="testimonial-author">
+                    <img class="author-avatar" src="images/avatar-rukhsana.jpg" alt="Rukhsana A." />
+                    <div class="author-info">
+                        <h4>Rukhsana A.</h4><span>Peshawar, Pakistan</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial-card fade-up delay-3">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"I ordered the starter kit on a whim and it has become an essential part of
+                    my weekly routine. Clean ingredients, gorgeous packaging, and results that actually show. 10/10."
+                </p>
+                <div class="testimonial-author">
+                    <img class="author-avatar" src="images/avatar-zara.jpg" alt="Zara T." />
+                    <div class="author-info">
+                        <h4>Zara T.</h4><span>Rawalpindi, Pakistan</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       STATS STRIP
+  ══════════════════════════════════ -->
+    <div class="stats-strip">
+        <div class="stat-item">
+            <strong class="counter" data-target="12000" data-suffix="+">12000+</strong>
+            <span>Total Reviews</span>
+        </div>
+        <div class="stat-item">
+            <strong class="counter" data-target="98" data-suffix="%">98%</strong>
+            <span>5-Star Ratings</span>
+        </div>
+        <div class="stat-item">
+            <strong class="counter" data-target="94" data-suffix="%">94%</strong>
+            <span>Saw Growth in 8 Weeks</span>
+        </div>
+        <div class="stat-item">
+            <strong class="counter" data-target="100" data-suffix="%">100%</strong>
+            <span>Would Recommend</span>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════
+       CTA
+  ══════════════════════════════════ -->
+    <section class="review-cta fade-up">
+        <span class="section-label">Your Turn</span>
+        <h2 class="section-title" style="margin-bottom:.8rem;">Ready for Your Hair Transformation?</h2>
+        <p class="section-sub" style="margin:0 auto 2rem;">Join our growing community and start your personalised
+            Zulfaan journey today.</p>
+        <a href="products.html" class="btn btn-primary" style="font-size:1rem; padding:1rem 2.8rem;">✨ Shop Now</a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo">Zulf<span>aan</span></div>
+                <p>Gentle Care. Visible Growth. Premium haircare rooted in nature and backed by science.</p>
+            </div>
+            <div>
+                <h4>Navigate</h4>
+                <nav class="footer-nav">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="products.html">Products</a>
+                    <a href="testimonials.html">Testimonials</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <div class="footer-contact">
+                    <p>📧 hello@zulfaan.com</p>
+                    <p>📞 +92 300 1234567</p>
+                    <p>📍 Karachi, Pakistan</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 Zulfaan. All rights reserved.</span>
+            <span>Made with 🌿 for healthier hair</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

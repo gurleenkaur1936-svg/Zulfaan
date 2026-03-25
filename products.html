@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Products – Zulfaan Haircare</title>
+    <meta name="description"
+        content="Browse Zulfaan's full range of natural haircare products — serums, oils, masks, shampoos and more for every hair type." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+
+    <!-- Extra products-page styles -->
+    <style>
+        /* Filter Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: .75rem;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 3rem;
+        }
+
+        .filter-btn {
+            padding: .55rem 1.4rem;
+            border-radius: var(--radius-full);
+            font-size: .82rem;
+            font-weight: 600;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            border: 1.5px solid var(--clr-border);
+            background: var(--clr-surface);
+            color: var(--clr-muted);
+            cursor: pointer;
+            transition: all var(--dur) var(--ease);
+        }
+
+        .filter-btn:hover,
+        .filter-btn.active {
+            background: var(--clr-primary);
+            color: #fff;
+            border-color: var(--clr-primary);
+        }
+
+        /* Product badge variants */
+        .product-tag.tag-new {
+            background: #7db87d;
+        }
+
+        .product-tag.tag-sale {
+            background: #d46b5a;
+        }
+
+        .product-tag.tag-hot {
+            background: #d4965a;
+        }
+
+        /* Product Transition for filtering */
+        .product-card {
+            transition: transform 0.4s ease, opacity 0.4s ease, box-shadow 0.3s ease;
+            order: 10; /* default order for non-filtered state */
+        }
+        
+        /* Emphasized products get lower order to jump to front */
+        .product-card.focused {
+            order: 1;
+            animation: highlight-pop 0.6s ease forwards;
+        }
+        
+        /* Fade out non-focused items slightly to draw attention to filtered items */
+        .products-grid.filtering-active .product-card:not(.focused) {
+            opacity: 0.5;
+            filter: grayscale(40%);
+        }
+
+        @keyframes highlight-pop {
+            0% { transform: scale(0.95); opacity: 0.5; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* Bundle section */
+        .bundle-banner {
+            background: linear-gradient(135deg, var(--clr-accent) 0%, var(--clr-text) 100%);
+            border-radius: var(--radius-lg);
+            padding: 3.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            margin-top: var(--space-lg);
+            color: #fff;
+        }
+
+        .bundle-banner h3 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.6rem, 3vw, 2.4rem);
+            margin-bottom: .6rem;
+        }
+
+        .bundle-banner p {
+            opacity: .8;
+            max-width: 38ch;
+        }
+
+        @media (max-width: 640px) {
+            .bundle-banner {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        
+        /* Starter Packages Styling */
+        .starter-kits-section {
+            padding: 6rem 0;
+            margin-top: 4rem;
+        }
+        
+        .kits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        
+        .kit-card {
+            background: var(--clr-surface);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--dur) var(--ease), box-shadow var(--dur);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid var(--clr-border);
+        }
+        
+        .kit-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--clr-primary);
+        }
+        
+        .kit-img {
+            width: 100%;
+            height: 380px;
+            object-fit: contain;
+            background: #fff;
+            border-bottom: 1px solid var(--clr-border);
+            padding: 2rem;
+        }
+        
+        .kit-info {
+            padding: 2.5rem 2rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background-color: #faf9f6;
+        }
+        
+        .kit-info h3 {
+            font-family: var(--font-serif);
+            font-size: 1.6rem;
+            color: var(--clr-text);
+            margin-bottom: 1rem;
+        }
+        
+        .kit-info p {
+            color: var(--clr-muted);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 2rem;
+        }
+        
+        /* Make filter buttons sleek */
+        .filter-btn {
+            background: var(--clr-light);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <div id="page-transition" style="transform:translateY(0)"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Zulf<span>aan</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="products.html" class="active">Products</a></li>
+            <li><a href="testimonials.html">Testimonials</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="hamburger" aria-label="Open Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+    <div class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- Page Hero -->
+    <header class="page-hero">
+        <span class="section-label fade-up">Our Collection</span>
+        <h1 class="fade-up delay-1">Zulfaan Products</h1>
+        <p class="fade-up delay-2">Pure botanicals, proven science — a complete haircare ritual curated for you.</p>
+    </header>
+
+    <!-- ══════════════════════════════════
+       PRODUCTS GRID
+  ══════════════════════════════════ -->
+    <section class="section">
+        <div class="section-header text-center fade-up">
+            <span class="section-label">All Products</span>
+            <h2 class="section-title">Find Your Formula</h2>
+            <p class="section-sub">Filter by your specific hair needs to see specialized products up front.</p>
+        </div>
+
+        <!-- Filter Tabs -->
+        <div class="filter-tabs fade-up delay-1" id="product-filters">
+            <button class="filter-btn active" data-filter="All">All</button>
+            <button class="filter-btn" data-filter="Serums">Serums</button>
+            <button class="filter-btn" data-filter="Oils">Oils</button>
+            <button class="filter-btn" data-filter="Masks">Masks</button>
+            <button class="filter-btn" data-filter="Shampoos">Shampoos</button>
+            <button class="filter-btn" data-filter="Conditioners">Conditioners</button>
+            <button class="filter-btn" data-filter="Elixirs">Elixirs</button>
+            <button class="filter-btn" data-filter="Tonics">Tonics</button>
+        </div>
+
+        <div class="products-grid" id="productGrid">
+
+            <!-- 1. Hair Revival Serum (Replaced Root Revival) -->
+            <div class="product-card fade-up delay-1" data-category="Serums">
+                <div class="product-img-wrap">
+                    <img src="images/ChatGPT Image Mar 25, 2026, 11_17_42 PM.png" alt="Hair Revival Serum" loading="lazy" />
+                    <span class="product-tag">Best Seller</span>
+                </div>
+                <div class="product-info">
+                    <h3>Hair Revival Serum</h3>
+                    <p>Stimulates dormant follicles with advanced botanical nutrients for visible, lush growth in 4–6 weeks.</p>
+                    <div class="product-footer">
+                        <span class="product-price">Rs. 1,499</span>
+                        <button class="btn-cart">🛒 Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. Hair Revival Elixir (Replaced Luxe Oil) -->
+            <div class="product-card fade-up delay-2" data-category="Elixirs">
+                <div class="product-img-wrap">
+                    <img src="images/ChatGPT Image Mar 25, 2026, 11_16_07 PM.png" alt="Hair Revival Elixir" loading="lazy" />
+                    <span class="product-tag tag-new">New</span>
+                </div>
+                <div class="product-info">
+                    <h3>Hair Revival Elixir</h3>
+                    <p>A luxurious, weightless potion designed to fortify strands and add magnificent, mirror-like shine.</p>
+                    <div class="product-footer">
+                        <span class="product-price">Rs. 1,299</span>
+                        <button class="btn-cart">🛒 Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 3. Scalp Mask -->
+            <div class="product-card fade-up delay-3" data-category="Masks">
+                <div class="product-img-wrap">
+                    <img src="images/product-scalp-mask.jpg" alt="Soothing Scalp Mask" loading="lazy" />
+                </div>
+                <div class="product-info">
+                    <h3>Soothing Scalp Mask</h3>
+                    <p>Detoxifying kaolin clay with aloe vera and tea tree to cleanse pores, ease itching, and reset balance.</p>
+                    <div class="product-footer">
+                        <span class="product-price">Rs. 999</span>
+                        <button class="btn-cart">🛒 Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Curl Cream -->
+            <div class="product-card fade-up delay-1" data-category="Conditioners">
+                <div class="product-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1571781926291-c477ebfd024b?w=600&q=80" alt="Curl Defining Cream" loading="lazy" />
+                    <span class="product-tag tag-hot">Hot</span>
+                </div>
+                <div class="product-info">
+                    <h3>Curl Defining Cream</h3>
+                    <p>Rich, intensely moisturizing formula that shapes, hydrates, and holds natural curls without crunch.</p>
+                    <div class="product-footer">
+                        <span class="product-price">Rs. 949</span>
+                        <button class="btn-cart">🛒 Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Shampoo -->
+            <div class="product-card fade-up delay-2" data-category="Shampoos">
+                <div class="product-img-wrap">
+                    <img src="images/product-shampoo.jpg" alt="Botanical Growth Shampoo" loading="lazy" />
+                </div>
+                <div class="product-info">
+                    <h3>Botanical Growth Shampoo</h3>
+                    <p>Sulfate-free formulation infused with ginger extract and peppermint for a deeply clarifying cleanse.</p>
+                    <div class="product-footer">
+                        <span class="product-price">Rs. 1,099</span>
+                        <button class="btn-cart">🛒 Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Overnight Repair Mask (Using new AI Image) -->
+            <div class="product-card fade-up delay-3" data-category="Masks">
+                <div class="product-img-wrap">
+                    <img src="images/ChatGPT Image Mar 25, 2026, 11_21_06 PM.png" alt="Overnight Repair Mask" loading="lazy" />
+                    <span class="product-tag tag-sale">Sale</span>
+                </div>
+                <div class="product-info">
+                    <h3>Overnight Repair Mask</h3>
+                    <p>Wake up to silky, frizz-free hair with this rich overnight treatment packed with intense hydrating oils.</p>
+                    <div class="product-footer">
+                        <span class="product-price"><s style="opacity:.5; font-size:.85em">Rs. 1,299</s> Rs. 999</span>
+                        <button class="btn-cart">🛒 Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Tonic -->
+            <div class="product-card fade-up delay-1" data-category="Tonics">
+                <div class="product-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1608248543803-ba4f8c70ae0b?w=600&q=80" alt="Scalp Refresh Tonic" loading="lazy" />
+                    <span class="product-tag tag-new">New</span>
+                </div>
+                <div class="product-info">
+                    <h3>Scalp Refresh Tonic</h3>
+                    <p>Lightweight mint & witch hazel formula that instantly refreshes greasy roots and balances oil overnight.</p>
+                    <div class="product-footer">
+                        <span class="product-price">Rs. 849</span>
+                        <button class="btn-cart">🛒 Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 8. Mousse -->
+            <div class="product-card fade-up delay-2" data-category="Conditioners">
+                <div class="product-img-wrap">
+                    <img src="https://images.unsplash.com/photo-1598440947619-2c35fc9aa908?w=600&q=80" alt="Volumizing Botanical Mousse" loading="lazy" />
+                    <span class="product-tag tag-sale">Sale</span>
+                </div>
+                <div class="product-info">
+                    <h3>Volumizing Botanical Mousse</h3>
+                    <p>Weightless mousse with bamboo extract and sea kelp that lifts roots and holds style all day long.</p>
+                    <div class="product-footer">
+                        <span class="product-price"><s style="opacity:.5; font-size:.85em">Rs. 1,099</s> Rs. 849</span>
+                        <button class="btn-cart">🛒 Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 9. Scalp Renewal Mask -->
+            <div class="product-card fade-up delay-3" data-category="Masks">
+                <div class="product-img-wrap">
+                    <img src="images/Scalp renewal amsk.png" alt="Hair Renewal Mask" loading="lazy" />
+                    <span class="product-tag tag-new">New</span>
+                </div>
+                <div class="product-info">
+                    <h3>Hair Renewal Mask</h3>
+                    <p>A deeply restorative treatment that repairs damage, hydrates deeply, and revitalizes stressed hair follicles.</p>
+                    <div class="product-footer">
+                        <span class="product-price">Rs. 1,199</span>
+                        <button class="btn-cart">🛒 Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 10. Anti Dandruff Treatment -->
+            <div class="product-card fade-up delay-1" data-category="Tonics">
+                <div class="product-img-wrap">
+                    <img src="images/anti dandruff treatment.png" alt="Anti Dandruff Treatment" loading="lazy" />
+                </div>
+                <div class="product-info">
+                    <h3>Anti-Dandruff Treatment</h3>
+                    <p>Targeted potent formula that purifies the scalp, eliminates flakes, and prevents recurring dryness instantly.</p>
+                    <div class="product-footer">
+                        <span class="product-price">Rs. 899</span>
+                        <button class="btn-cart">🛒 Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 11. Sensitive Scalp Treatment -->
+            <div class="product-card fade-up delay-2" data-category="Serums">
+                <div class="product-img-wrap">
+                    <img src="images/sentive scalp treatment.png" alt="Sensitive Scalp Treatment" loading="lazy" />
+                    <span class="product-tag">Gentle</span>
+                </div>
+                <div class="product-info">
+                    <h3>Sensitive Scalp Treatment</h3>
+                    <p>Ultra-soothing, fragrance-free essence designed specifically to calm redness, ease tension, and nourish delicate skin.</p>
+                    <div class="product-footer">
+                        <span class="product-price">Rs. 949</span>
+                        <button class="btn-cart">🛒 Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 12. Root Revival Serum -->
+            <div class="product-card fade-up delay-3" data-category="Serums">
+                <div class="product-img-wrap">
+                    <img src="images/product-serum.jpg" alt="Root Revival Serum" loading="lazy" />
+                    <span class="product-tag">Original</span>
+                </div>
+                <div class="product-info">
+                    <h3>Root Revival Serum</h3>
+                    <p>Our classic formula that stimulates dormant follicles with black seed oil, biotin & rosemary extract.</p>
+                    <div class="product-footer">
+                        <span class="product-price">Rs. 1,499</span>
+                        <button class="btn-cart">🛒 Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 13. Luxe Nourishing Oil -->
+            <div class="product-card fade-up delay-1" data-category="Oils">
+                <div class="product-img-wrap">
+                    <img src="images/product-oil.jpg" alt="Luxe Nourishing Oil" loading="lazy" />
+                </div>
+                <div class="product-info">
+                    <h3>Luxe Nourishing Oil</h3>
+                    <p>A rich staple blend of argan, castor, and jojoba oils to deep-condition and add mirror-like shine.</p>
+                    <div class="product-footer">
+                        <span class="product-price">Rs. 1,199</span>
+                        <button class="btn-cart">🛒 Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            
+        </div>
+
+    </section>
+    
+    <!-- ══════════════════════════════════
+       STARTER PACKAGES SECTION
+  ══════════════════════════════════ -->
+    <section class="section starter-kits-section" style="background-color: var(--clr-light);">
+        <div class="section-header text-center fade-up">
+            <span class="section-label">Tailored For You</span>
+            <h2 class="section-title">Hair Type Starter Kits</h2>
+            <p class="section-sub">Perfectly balanced regimens customized for your unique hair texture.</p>
+        </div>
+        
+        <div class="kits-grid">
+            <!-- Straight Hair -->
+            <div class="kit-card fade-up delay-1">
+                <img src="images/sleekness.png" alt="Sleekness Starter Kit" class="kit-img" loading="lazy">
+                <div class="kit-info">
+                    <div>
+                        <h3>Sleekness Collection</h3>
+                        <p>For straight, fine hair. Boosts mirror-like shine, prevents oily build-up, and maintains sleek volume.</p>
+                    </div>
+                    <button class="btn btn-outline" style="width: 100%; border-color: var(--clr-primary); color: var(--clr-primary);">Shop Sleekness Kit</button>
+                </div>
+            </div>
+            
+            <!-- Wavy Hair -->
+            <div class="kit-card fade-up delay-2">
+                <img src="images/way hair.png" alt="Way Hair Starter Kit" class="kit-img" loading="lazy">
+                <div class="kit-info">
+                    <div>
+                        <h3>Way Hair Collection</h3>
+                        <p>For gorgeous wavy hair. Encourages your natural hair patterns while powerfully locking out frizz and flyaways.</p>
+                    </div>
+                    <button class="btn btn-outline" style="width: 100%; border-color: var(--clr-primary); color: var(--clr-primary);">Shop Wavy Kit</button>
+                </div>
+            </div>
+            
+            <!-- Curly Hair -->
+            <div class="kit-card fade-up delay-3">
+                <img src="images/curlie.png" alt="Curlie Starter Kit" class="kit-img" loading="lazy">
+                <div class="kit-info">
+                    <div>
+                        <h3>Curlie Collection</h3>
+                        <p>A deep hydration regimen designed specifically to clump, bind, and beautifully pop thick coils and curls.</p>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;">Shop Curlie Kit</button>
+                </div>
+            </div>
+        </div>
+        
+    </section>
+
+    <!-- Bundle Banner -->
+    <section class="section">
+        <div class="bundle-banner fade-up">
+            <div>
+                <h3>🌿 The Zulfaan Complete Set</h3>
+                <p>Get our top-selling formulas bundled across every category and save instantly. A flawless gift for healthy hair.</p>
+            </div>
+            <button class="btn btn-primary" style="white-space:nowrap; flex-shrink:0;">Shop The Bundle</button>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="newsletter">
+        <div class="newsletter-inner fade-up">
+            <span class="section-label">Be First to Know</span>
+            <h2 class="section-title">New Launches &amp; Exclusive Deals</h2>
+            <p class="section-sub">Subscribe and get 10% off your first order.</p>
+            <form class="newsletter-form" id="nlForm">
+                <input type="email" placeholder="Your email address" required />
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo">Zulf<span>aan</span></div>
+                <p>Gentle Care. Visible Growth. Premium haircare rooted in nature and backed by science.</p>
+            </div>
+            <div>
+                <h4>Navigate</h4>
+                <nav class="footer-nav">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="products.html" style="color:var(--clr-primary)">Products</a>
+                    <a href="testimonials.html">Testimonials</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <div class="footer-contact">
+                    <p>📧 hello@zulfaan.com</p>
+                    <p>📞 +92 300 1234567</p>
+                    <p>📍 Karachi, Pakistan</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 Zulfaan. All rights reserved.</span>
+            <span>Made with 🌿 for healthier hair</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+        // Interactive Filter Logic
+        document.addEventListener('DOMContentLoaded', () => {
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const productGrid = document.getElementById('productGrid');
+            const productCards = document.querySelectorAll('.product-card');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update Active Button
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const selectedCategory = btn.getAttribute('data-filter');
+
+                    if (selectedCategory === 'All') {
+                        // Reset all
+                        productGrid.classList.remove('filtering-active');
+                        productCards.forEach((card, index) => {
+                            card.classList.remove('focused');
+                            card.style.order = index + 10; 
+                        });
+                    } else {
+                        // Apply filter
+                        productGrid.classList.add('filtering-active');
+                        
+                        // We reset base orders to be sequential so unfocused items still order nicely among themselves
+                        productCards.forEach((card, index) => {
+                            const cardCat = card.getAttribute('data-category');
+                            card.style.order = index + 10;
+                            
+                            // Reorder logic: bring matching items to front
+                            if (cardCat === selectedCategory) {
+                                card.classList.add('focused');
+                                card.style.order = 1; // Highest priority
+                            } else {
+                                card.classList.remove('focused');
+                            }
+                        });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>

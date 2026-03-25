@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Us – Zulfaan Haircare</title>
+    <meta name="description"
+        content="Get in touch with Zulfaan – we'd love to hear from you. Reach us by email, phone, or fill in our contact form." />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌿</text></svg>" />
+    <style>
+        /* Social links strip */
+        .social-strip {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2.5rem;
+            flex-wrap: wrap;
+        }
+
+        .social-link {
+            display: inline-flex;
+            align-items: center;
+            gap: .55rem;
+            padding: .55rem 1.2rem;
+            border-radius: var(--radius-full);
+            border: 1.5px solid var(--clr-border);
+            font-size: .83rem;
+            font-weight: 600;
+            color: var(--clr-muted);
+            background: var(--clr-surface);
+            transition: all var(--dur) var(--ease);
+        }
+
+        .social-link:hover {
+            background: var(--clr-primary);
+            color: #fff;
+            border-color: var(--clr-primary);
+            transform: translateY(-2px);
+        }
+
+        /* Submit success state handled by JS */
+        .form-submit-wrap {
+            margin-top: .5rem;
+        }
+
+        /* Map placeholder */
+        .map-placeholder {
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            margin-top: 4rem;
+        }
+
+        .map-fallback {
+            background: linear-gradient(135deg, var(--clr-soft-rose), var(--clr-lavender));
+            height: 340px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            gap: 1rem;
+            color: var(--clr-muted);
+        }
+
+        .map-fallback span {
+            font-size: 3rem;
+        }
+
+        .map-fallback p {
+            font-size: .95rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="page-transition" style="transform:translateY(0)"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <a href="index.html" class="nav-logo">Zulf<span>aan</span></a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="testimonials.html">Testimonials</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <button class="hamburger" aria-label="Open Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </nav>
+    <div class="mobile-nav">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="products.html">Products</a>
+        <a href="testimonials.html">Testimonials</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <!-- Page Hero -->
+    <header class="page-hero">
+        <span class="section-label fade-up">Reach Out</span>
+        <h1 class="fade-up delay-1">Let's Connect</h1>
+        <p class="fade-up delay-2">Questions about your hair? Need help choosing the right product? We're here for you.
+        </p>
+    </header>
+
+    <!-- ══════════════════════════════════
+       CONTACT MAIN
+  ══════════════════════════════════ -->
+    <section class="section">
+        <div class="contact-grid">
+
+            <!-- LEFT – Info -->
+            <div class="slide-left">
+                <span class="section-label">Get in Touch</span>
+                <h2 class="section-title">We'd Love to<br />Hear from You</h2>
+                <p>Our team is available Monday to Saturday, 10am–6pm. Reach us by any channel below — we typically
+                    respond within 24 hours.</p>
+
+                <div style="margin-top:2rem;">
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">📧</div>
+                        <div>
+                            <p>hello@zulfaan.com</p>
+                            <span>For general enquiries</span>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">📞</div>
+                        <div>
+                            <p>+92 300 1234567</p>
+                            <span>Mon – Sat, 10am – 6pm</span>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">📍</div>
+                        <div>
+                            <p>Zulfaan HQ, Karachi</p>
+                            <span>Pakistan</span>
+                        </div>
+                    </div>
+                    <div class="contact-detail">
+                        <div class="contact-detail-icon">📦</div>
+                        <div>
+                            <p>orders@zulfaan.com</p>
+                            <span>For order tracking &amp; returns</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Social Links -->
+                <div class="social-strip">
+                    <a href="#" class="social-link">📸 Instagram</a>
+                    <a href="#" class="social-link">📘 Facebook</a>
+                    <a href="#" class="social-link">🎵 TikTok</a>
+                    <a href="#" class="social-link">▶️ YouTube</a>
+                </div>
+            </div>
+
+            <!-- RIGHT – Form -->
+            <div class="slide-right">
+                <div class="contact-form-wrap">
+                    <h3
+                        style="font-family:var(--font-serif); font-size:1.7rem; margin-bottom:.4rem; color:var(--clr-text);">
+                        Send a Message</h3>
+                    <p style="font-size:.9rem; color:var(--clr-muted); margin-bottom:2rem;">Fill in the form and we'll
+                        get back to you as soon as possible.</p>
+
+                    <form id="contactForm" novalidate>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="fname">First Name</label>
+                                <input type="text" id="fname" name="fname" placeholder="Aisha" required />
+                            </div>
+                            <div class="form-group">
+                                <label for="lname">Last Name</label>
+                                <input type="text" id="lname" name="lname" placeholder="Malik" required />
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="aisha@example.com" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone (Optional)</label>
+                            <input type="tel" id="phone" name="phone" placeholder="+92 300 0000000" />
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Subject</label>
+                            <input type="text" id="subject" name="subject"
+                                placeholder="Product enquiry / Order / General" required />
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Tell us how we can help you…"
+                                required></textarea>
+                        </div>
+                        <div class="form-submit-wrap">
+                            <button type="submit" class="btn btn-primary"
+                                style="width:100%; justify-content:center; font-size:1rem; padding:1rem;">
+                                Send Message ✉️
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Map Placeholder -->
+        <div class="map-placeholder fade-up">
+            <!-- Replace the div below with a real <iframe> Google Maps embed when you have an API key -->
+            <div class="map-fallback">
+                <span>🗺️</span>
+                <p><strong>Zulfaan HQ</strong> — Karachi, Pakistan</p>
+                <p style="font-size:.82rem;">Google Maps embed goes here</p>
+                <a href="https://www.google.com/maps/search/Karachi+Pakistan" target="_blank" rel="noopener"
+                    class="btn btn-outline" style="font-size:.82rem; padding:.55rem 1.3rem;">Open in Google Maps</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ══════════════════════════════════
+       FAQ STRIP
+  ══════════════════════════════════ -->
+    <section class="section" style="background:var(--clr-soft-rose); padding-top:4rem; padding-bottom:4rem;">
+        <div class="section-header text-center fade-up">
+            <span class="section-label">FAQ</span>
+            <h2 class="section-title">Quick Answers</h2>
+        </div>
+        <div style="max-width:720px; margin:0 auto; display:grid; gap:1rem;">
+
+            <details class="glass-card fade-up delay-1" style="padding:1.4rem 1.6rem; cursor:pointer;">
+                <summary
+                    style="font-weight:600; font-size:1rem; color:var(--clr-text); list-style:none; display:flex; justify-content:space-between; align-items:center;">
+                    How long until I see results? <span>+</span>
+                </summary>
+                <p style="margin-top:.8rem; font-size:.9rem; color:var(--clr-muted);">Most customers notice improvements
+                    in scalp health within 2–3 weeks. Visible new growth typically appears between 4–8 weeks with
+                    consistent use.</p>
+            </details>
+
+            <details class="glass-card fade-up delay-2" style="padding:1.4rem 1.6rem; cursor:pointer;">
+                <summary
+                    style="font-weight:600; font-size:1rem; color:var(--clr-text); list-style:none; display:flex; justify-content:space-between; align-items:center;">
+                    Are your products suitable for all hair types? <span>+</span>
+                </summary>
+                <p style="margin-top:.8rem; font-size:.9rem; color:var(--clr-muted);">Yes! Our range is designed to work
+                    with straight, wavy, curly, and coily hair. Each product page lists specific hair type notes.</p>
+            </details>
+
+            <details class="glass-card fade-up delay-3" style="padding:1.4rem 1.6rem; cursor:pointer;">
+                <summary
+                    style="font-weight:600; font-size:1rem; color:var(--clr-text); list-style:none; display:flex; justify-content:space-between; align-items:center;">
+                    Do you ship across Pakistan? <span>+</span>
+                </summary>
+                <p style="margin-top:.8rem; font-size:.9rem; color:var(--clr-muted);">Yes, we ship nationwide via TCS
+                    and Leopard Couriers. Standard delivery takes 3–5 business days. Express options are available at
+                    checkout.</p>
+            </details>
+
+            <details class="glass-card fade-up delay-4" style="padding:1.4rem 1.6rem; cursor:pointer;">
+                <summary
+                    style="font-weight:600; font-size:1rem; color:var(--clr-text); list-style:none; display:flex; justify-content:space-between; align-items:center;">
+                    What is your return policy? <span>+</span>
+                </summary>
+                <p style="margin-top:.8rem; font-size:.9rem; color:var(--clr-muted);">We offer a 30-day satisfaction
+                    guarantee. If you're not happy with your purchase, contact orders@zulfaan.com for a hassle-free
+                    return or exchange.</p>
+            </details>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <div class="nav-logo">Zulf<span>aan</span></div>
+                <p>Gentle Care. Visible Growth. Premium haircare rooted in nature and backed by science.</p>
+            </div>
+            <div>
+                <h4>Navigate</h4>
+                <nav class="footer-nav">
+                    <a href="index.html">Home</a>
+                    <a href="about.html">About Us</a>
+                    <a href="products.html">Products</a>
+                    <a href="testimonials.html">Testimonials</a>
+                    <a href="contact.html">Contact</a>
+                </nav>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <div class="footer-contact">
+                    <p>📧 hello@zulfaan.com</p>
+                    <p>📞 +92 300 1234567</p>
+                    <p>📍 Karachi, Pakistan</p>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2025 Zulfaan. All rights reserved.</span>
+            <span>Made with 🌿 for healthier hair</span>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
